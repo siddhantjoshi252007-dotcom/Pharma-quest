@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Stores a student's PharmaQuest gamified profile, XP, coins, hearts, streak, and unlocked rewards.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Student display name (1..60 chars)." },
+        "currentSemester": { "type": "integer", "description": "Active B.Pharm NEP 2020 semester (1..8)." },
+        "xp": { "type": "integer", "description": "Total experience points earned." },
+        "coins": { "type": "integer", "description": "Apothecary coins available for the shop." },
+        "hearts": { "type": "integer", "description": "Active quest hearts (0..5)." },
+        "streakDays": { "type": "integer", "description": "Consecutive study days streak." },
+        "streakFreezes": { "type": "integer", "description": "Owned streak freeze shields (0..99)." },
+        "lastStudyDayKey": { "type": "string", "description": "ISO date key (yyyy-MM-dd) of last study activity." },
+        "dailyGoalMinutes": { "type": "integer", "description": "Target study minutes per day (5..480)." },
+        "avatarTheme": { "type": "string", "enum": ["EMERALD", "CORAL", "HONEY", "LAVENDER", "AQUA"] },
+        "unlockedThemes": { "type": "array", "description": "Owned avatar themes (max 10)." },
+        "unlockedBadges": { "type": "array", "description": "Earned milestone badge IDs (max 40)." },
+        "claimedChestIds": { "type": "array", "description": "Claimed journey treasure chest IDs (max 40)." },
+        "totalStudyMinutes": { "type": "integer", "description": "Cumulative focus lab minutes." },
+        "totalQuestsWon": { "type": "integer", "description": "Cumulative journey quests cleared." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId", "displayName", "currentSemester", "xp", "coins", "hearts",
+        "streakDays", "streakFreezes", "lastStudyDayKey", "dailyGoalMinutes",
+        "avatarTheme", "unlockedThemes", "unlockedBadges", "claimedChestIds",
+        "totalStudyMinutes", "totalQuestsWon", "createdAt", "updatedAt"
+      ]
+    },
+    "NodeProgress": {
+      "title": "NodeProgress",
+      "description": "Tracks a student's stars, quiz score, completed unit topics, and flashcard reps for a single journey map node.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "nodeId": { "type": "string", "description": "Journey node identifier matching document ID." },
+        "semester": { "type": "integer", "description": "Semester number (1..8)." },
+        "stars": { "type": "integer", "description": "Stars earned on this node (0..3)." },
+        "bestScore": { "type": "integer", "description": "Best quest percentage score (0..100)." },
+        "completedTopics": { "type": "array", "description": "Checked-off syllabus topic indices/IDs (max 30)." },
+        "questCleared": { "type": "boolean", "description": "Whether the story quest encounter was passed." },
+        "flashcardsReviewed": { "type": "integer", "description": "Number of flashcard reviews completed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": [
+        "userId", "nodeId", "semester", "stars", "bestScore",
+        "completedTopics", "questCleared", "flashcardsReviewed", "createdAt", "updatedAt"
+      ]
+    },
+    "StudyLog": {
+      "title": "StudyLog",
+      "description": "Immutable record of a completed Focus Lab potion brewing study session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "subjectCode": { "type": "string", "description": "NEP 2020 course code." },
+        "subjectTitle": { "type": "string", "description": "Course title." },
+        "emoji": { "type": "string", "description": "Subject emoji badge." },
+        "minutes": { "type": "integer", "description": "Session duration in minutes (1..240)." },
+        "xpEarned": { "type": "integer", "description": "XP rewarded (0..2000)." },
+        "coinsEarned": { "type": "integer", "description": "Coins rewarded (0..1000)." },
+        "dayKey": { "type": "string", "description": "ISO date key yyyy-MM-dd." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "subjectCode", "subjectTitle", "emoji", "minutes", "xpEarned", "coinsEarned", "dayKey", "createdAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Student-authored personal study note, practical checklist, or viva reminder.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Note headline (1..100 chars)." },
+        "body": { "type": "string", "description": "Note content (0..1000 chars)." },
+        "subjectCode": { "type": "string", "description": "NEP 2020 subject code tag." },
+        "emoji": { "type": "string", "description": "Emoji marker." },
+        "done": { "type": "boolean", "description": "Task completion state." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "title", "body", "subjectCode", "emoji", "done", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Per-user gamified B.Pharm profile and progress stats."
+    },
+    "/users/{userId}/nodeProgress/{nodeId}": {
+      "schema": { "$ref": "NodeProgress" },
+      "description": "Per-user journey node completion, stars, topics, and flashcard mastery."
+    },
+    "/users/{userId}/studyLogs/{logId}": {
+      "schema": { "$ref": "StudyLog" },
+      "description": "Per-user focus potion brewing sessions for weekly analytics."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "StudyNote" },
+      "description": "Per-user personal study notes and viva reminders."
+    }
+  }
+}

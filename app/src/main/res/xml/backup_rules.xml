@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="database" path="pharmaquest_local.db" />
+    <include domain="database" path="pharmaquest_local.db-wal" />
+    <include domain="database" path="pharmaquest_local.db-shm" />
+    <exclude domain="sharedpref" path="com.google.android.gms.appid.xml" />
+</full-backup-content>

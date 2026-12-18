@@ -1,0 +1,6 @@
+{
+  "name": "PharmaQuest",
+  "description": "Playful, gamified B.Pharmacy NEP 2020 syllabus tracker with streaks, quizzes, flashcards, focus timer, and cloud-synced study progress.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
